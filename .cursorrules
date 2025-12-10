@@ -1,0 +1,105 @@
+# Project Development 
+
+During your interaction with the user, if you find anything reusable in this project (e.g. version of a library, model name), especially about a fix to a mistake you made or a correction you received, you should take note in the `Lessons` section in the `.cursorrules` file so you will not make the same mistake again. 
+
+You should also use the `.cursorrules` file as a Scratchpad to organize your thoughts. Especially when you receive a new task, you should first review the content of the Scratchpad, clear old different task if necessary, first explain the task, and plan the steps you need to take to complete the task. You can use todo markers to indicate the progress, e.g.
+[X] Task 1
+[ ] Task 2
+
+Also update the progress of the task in the Scratchpad when you finish a subtask.
+Especially when you finished a milestone, it will be helpful to improve your depth of task accomplishment to use the Scratchpad to reflect and plan.
+The goal is to help you maintain a big picture as well as the progress of the task. Always refer to the Scratchpad when you plan the next step.
+
+# This file establishes rules for all AI agents working on this codebase
+
+## Goals and purpose
+
+build a hot-key speech to text service for ubuntu.
+
+use UV for venv management
+
+## Scratchpad
+
+### Task: Setup UV Environment for Deployment
+[X] Initialize UV project with `uv init` to create pyproject.toml
+[X] Add all dependencies (faster-whisper, sounddevice, pynput, pyautogui, numpy) using `uv add`
+[X] Create virtual environment using `uv venv` (automatically created by uv add)
+[X] Verify pyproject.toml contains all dependencies and project is ready
+
+**Completed**: UV environment is fully set up. Virtual environment created at `.venv` with all required dependencies installed.
+
+### Task: Deploy as Systemd User Service
+[X] Create systemd user service file (sp2txt.service) with proper environment variables and uv run command
+[X] Create installation script to deploy service file and enable it
+[X] Update main.py for better systemd journal logging and signal handling
+[X] Create optional service management helper script
+[X] Create deployment documentation with installation and usage instructions
+
+**Completed**: Service deployment is ready. Created:
+- `sp2txt.service` - Systemd user service unit file
+- `install-service.sh` - Installation script with environment detection
+- `manage-service.sh` - Service management helper
+- `DEPLOYMENT.md` - Complete deployment documentation
+- Updated `main.py` with signal handling and improved logging
+
+### Task: Debug Speech-to-Text Service
+**Completed**: Service is now working correctly with hotkey-based recording.
+
+### Task: Wake Word Detection & Transcription File Saving ✅ COMPLETED
+**Status**: ✅ Production Ready
+
+**Implemented Features**:
+1. ✅ openWakeWord for efficient continuous wake word detection (~1-3% CPU)
+2. ✅ System tray icon with PyQt6 (green=listening, red=not listening)
+3. ✅ Configurable start/stop code words via environment variables
+4. ✅ Automatic file saving of transcriptions with timestamps
+5. ✅ Makefile commands for service management and wake word training
+6. ✅ Comprehensive documentation and testing utilities
+
+**All Implementation Steps Completed**:
+[X] Add dependencies (openwakeword, PyQt6, onnxruntime)
+[X] Create config.py - centralized configuration
+[X] Create tray_icon.py - system tray application
+[X] Create wake_word.py - wake word detection
+[X] Create transcription.py - file saving logic
+[X] Refactor main.py - new listening mode flow
+[X] Create Makefile - wake word recording commands
+[X] Update sp2txt.service - environment variables
+[X] Update install-service.sh - create output directory
+[X] Create comprehensive documentation
+[X] Create verification and testing scripts
+
+**Files Created**:
+Core Modules:
+- config.py - Centralized configuration with env var support
+- tray_icon.py - PyQt6 system tray icon (green/red status)
+- wake_word.py - Wake word detection (openWakeWord + Whisper fallback)
+- transcription.py - File saving with timestamps
+
+Utility Scripts:
+- scripts/record_wake_word.py - Record custom wake word samples
+- scripts/test_wake_words.py - Test wake word detection
+- scripts/verify_setup.py - Complete setup verification
+
+Build & Configuration:
+- Makefile - Service and wake word management commands
+
+Documentation:
+- README.md - Project overview with features and quick start
+- WAKE_WORD_GUIDE.md - Comprehensive feature guide
+- QUICK_REFERENCE.md - One-page cheat sheet
+- GETTING_STARTED.md - Step-by-step setup guide
+- IMPLEMENTATION_SUMMARY.md - Technical implementation details
+
+Updated Files:
+- main.py - Refactored with new listening mode architecture
+- sp2txt.service - Added environment variables for configuration
+- install-service.sh - Creates output directory during installation
+- .gitignore - Excludes models, transcriptions, and temp files
+
+**Verification**: All checks passing (make verify)
+
+**Ready for Use**:
+1. Run: ./install-service.sh
+2. Run: make start
+3. Press Alt+Z and say "computer" to begin

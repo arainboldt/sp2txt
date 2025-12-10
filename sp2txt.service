@@ -1,0 +1,28 @@
+[Unit]
+Description=Speech-to-Text Hotkey Service
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/home/arainboldt/.local/bin/uv run python main.py
+WorkingDirectory=%h/projects/sp2txt
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Environment variables for X11 access (will be updated by install script)
+Environment="DISPLAY=:1"
+Environment="XAUTHORITY=%h/.Xauthority"
+
+# Speech-to-text configuration
+Environment="SP2TXT_OUTPUT_DIR=/mnt/motherload/arainboldt/transcriptions"
+Environment="SP2TXT_START_WORD=computer"
+Environment="SP2TXT_STOP_WORD=stop"
+Environment="SP2TXT_MODEL_SIZE=tiny.en"
+Environment="SP2TXT_WAKE_THRESHOLD=0.5"
+
+[Install]
+WantedBy=default.target
+

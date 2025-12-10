@@ -1,0 +1,15 @@
+[project]
+name = "sp2txt"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "faster-whisper>=1.2.1",
+    "numpy>=2.3.5",
+    "onnxruntime>=1.23.2",
+    "openwakeword>=0.6.0",
+    "pyautogui>=0.9.54",
+    "pynput>=1.8.1",
+    "pyqt6>=6.10.1",
+    "sounddevice>=0.5.3",
+]

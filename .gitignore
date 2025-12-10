@@ -1,0 +1,33 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Custom wake word models and recordings
+models/custom_*
+*.wav
+*.onnx
+
+# Transcription output files
+transcriptions/
+*.transcription.txt
+
+# Service logs and temporary files
+*.log
+.service_state
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
